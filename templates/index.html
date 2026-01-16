@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Library</title>
+</head>
+<body>
+
+<h1>📚 Genre lar</h1>
+<ul>
+    {% for genre in genres %}
+        <li>{{ genre.name }}</li>
+    {% empty %}
+        <li>Genre yo‘q</li>
+    {% endfor %}
+</ul>
+
+<hr>
+
+<h1>📖 Book lar</h1>
+<ul>
+    {% for book in books %}
+        <li>
+            <strong>{{ book.title }}</strong><br>
+            Muallif: {{ book.author }}<br>
+            Janr: {{ book.genre.name }}<br>
+            Narx: {{ book.price }}<br>
+            Sahifalar: {{ book.pages }}<br>
+            Til: {{ book.language }}<br>
+            Yil: {{ book.published_year }}
+        </li>
+        <hr>
+    {% empty %}
+        <li>Book yo‘q</li>
+    {% endfor %}
+</ul>
+
+</body>
+</html>
